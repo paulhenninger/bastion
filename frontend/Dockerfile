@@ -2,7 +2,7 @@
 #
 # Base images pinned to a version and digest (see the backend Dockerfile).
 # Node stays on an LTS line (26); CI fails if this and ci.yml disagree.
-FROM node:26.13.1-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS build
+FROM node:26.15.1-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS build
 WORKDIR /workspace
 COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts
@@ -12,7 +12,7 @@ RUN npm run build
 # nginx built to run as an ordinary user (uid 101) on port 8080, on its stable
 # branch (even minor: 1.30, 1.32 …); Dependabot proposes only patches here.
 # Alpine's security fixes are applied as root, the only step that is.
-FROM nginx/nginx-unprivileged:1.30.8-alpine@sha256:637c35e46af7bc0dd3d3bcf7162e004e13ab3b370fde7cd416e2ac410b5a985a
+FROM nginx/nginx-unprivileged:1.30.8-alpine@sha256:6d0c064fead7c19190cfaefb10a39281936be40cf2420da36596c74b4ebd82fd
 USER root
 RUN apk upgrade --no-cache
 USER 101
